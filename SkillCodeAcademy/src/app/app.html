@@ -1,0 +1,52 @@
+<div class="container">
+  <nav class="navbar navbar-expand-lg bg-light mb-2">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#" (click)="changerVue('accueil')">
+        SkillCode Academy
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarNav" aria-controls="navbarNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <button class="btn btn-link nav-link" (click)="changerVue('accueil')">Accueil</button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-link nav-link" (click)="changerVue('apropos')">À propos</button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-link nav-link" (click)="changerVue('listeFormations')">Formations</button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-link nav-link" (click)="changerVue('contact')">Contact</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  @switch (vue) {
+    @case ('accueil') {
+      <app-accueil (navigation)="changerVue($event)"></app-accueil>
+    }
+    @case ('apropos') {
+      <app-apropos></app-apropos>
+    }
+    @case ('listeFormations') {
+      <app-liste-formations (navigation)="changerVueDetails($event)"></app-liste-formations>
+    }
+    @case ('detailsFormation') {
+      <app-details-formation [formation]="formationSelectionnee" 
+                            (navigation)="changerVue($event)">
+      </app-details-formation>
+    }
+    @case ('contact') {
+      <app-contact></app-contact>
+    }
+  }
+</div>

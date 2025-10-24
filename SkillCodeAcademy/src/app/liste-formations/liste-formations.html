@@ -1,0 +1,19 @@
+<div class="container mt-4">
+   @if(!estSelectionne) {
+    <div class="row g-4">
+      @for ( formation of formations; track formation.id) {
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ formation.nom }}</h5>
+              <p class="card-text">{{ formation.description }}</p>
+              <button class="btn btn-primary mt-auto" (click)="voirDetails(formation)">
+                Voir détails
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

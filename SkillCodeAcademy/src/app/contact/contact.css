@@ -1,0 +1,54 @@
+/* Centrage vertical et horizontal avec flexbox */
+.contact-page {
+  display: flex;
+  justify-content: center; /* centre horizontalement */
+  align-items: center;     /* centre verticalement */
+  min-height: 100vh;       /* prend toute la hauteur de la page */
+  background-color: #f8f9fa; /* fond léger */
+  padding: 20px;
+}
+
+/* Formulaire stylé */
+.contact-page form {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 500px;
+}
+
+h1 {
+  color: #2c3e50;
+}
+
+button {
+  font-weight: bold;
+}
+
+input, textarea {
+  border-radius: 6px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input:focus, textarea:focus {
+  border-color: #42a5f5;
+  box-shadow: 0 0 8px rgba(66, 165, 245, 0.3);
+  outline: none;
+}   
+
+input, textarea, button {
+  font-size: 1rem;
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
