@@ -1,0 +1,4 @@
+.app-title { cursor: pointer; }
+.spacer { flex: 1 1 auto; }
+.lang-select { width: 90px; margin-left: 8px; }
+.main-content { padding: 16px; }

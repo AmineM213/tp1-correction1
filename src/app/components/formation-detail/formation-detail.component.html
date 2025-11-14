@@ -1,0 +1,18 @@
+<div class="container">
+  <mat-card *ngIf="formation; else notFound">
+    <mat-card-title>{{ formation?.title }}</mat-card-title>
+    <mat-card-content>
+      <p>{{ formation?.description }}</p>
+      <p *ngIf="formation?.duration">Durée : {{ formation?.duration }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <ng-template #notFound>
+    <mat-card>
+      <mat-card-title>Formation introuvable</mat-card-title>
+      <mat-card-content>
+        <p>Aucune formation trouvée pour cet id.</p>
+      </mat-card-content>
+    </mat-card>
+  </ng-template>
+</div>

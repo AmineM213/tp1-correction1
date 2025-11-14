@@ -1,0 +1,21 @@
+<mat-toolbar color="primary">
+  <span class="app-title" routerLink="/">TP Formations</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/">Accueil</a>
+  <a mat-button routerLink="/apropos">À propos</a>
+  <a mat-button routerLink="/formations">Formations</a>
+  <a mat-button routerLink="/blog">Blog</a>
+  <a mat-button routerLink="/inscription">Inscription</a>
+  <a mat-button routerLink="/contact">Contact</a>
+
+  <mat-form-field appearance="outline" class="lang-select">
+    <mat-select (selectionChange)="switchLang($event.value)" [value]="translate.currentLang || 'fr-CA'">
+      <mat-option value="fr-CA">FR</mat-option>
+      <mat-option value="en-US">EN</mat-option>
+    </mat-select>
+  </mat-form-field>
+</mat-toolbar>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
