@@ -1,0 +1,166 @@
+<mat-card class="inscription-card">
+  <mat-card-header>
+    <mat-card-title i18n="Inscription title|Title for the Sign Up page">Inscription à une formation</mat-card-title>
+    <mat-card-subtitle i18n>Veuillez remplir tous les champs requis</mat-card-subtitle>
+  </mat-card-header>
+  
+  <mat-card-content [formGroup]="inscriptionForm">
+    
+    <div class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label i18n>Nom</mat-label>
+          <input matInput formControlName="nom">
+          @if (inscriptionForm.get('nom')?.invalid && inscriptionForm.get('nom')?.touched) {
+            <mat-error i18n>Nom requis (min 2 caractères, pas de chiffres)</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label i18n>Prénom</mat-label>
+          <input matInput formControlName="prenom">
+           @if (inscriptionForm.get('prenom')?.invalid && inscriptionForm.get('prenom')?.touched) {
+            <mat-error i18n>Prénom requis (min 2 caractères, pas de chiffres)</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div formGroupName="courrielGroup" class="row">
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label i18n>Courriel</mat-label>
+          <input matInput formControlName="courriel" type="email">
+          @if (courrielGroup.get('courriel')?.invalid && courrielGroup.get('courriel')?.touched) {
+            <mat-error i18n>Format de courriel invalide</mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="fill" class="w-100">
+          <mat-label i18n>Confirmer le courriel</mat-label>
+          <input matInput formControlName="confirmCourriel" type="email">
+          @if (courrielGroup.get('confirmCourriel')?.invalid && courrielGroup.get('confirmCourriel')?.touched) {
+            <mat-error i18n>Confirmation requise</mat-error>
+          }
+          @if (courrielGroup.errors?.['courrielMismatch'] && courrielGroup.get('confirmCourriel')?.touched) {
+            <mat-error i18n>Les courriels ne correspondent pas</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+
+    <fieldset formGroupName="adresse" class="border p-3 mt-3">
+      <legend class="float-none w-auto p-2 fs-6" i18n>Adresse</legend>
+
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-label i18n>Pays</mat-label>
+        <mat-select formControlName="pays">
+          <mat-option value="Canada" i18n>Canada</mat-option>
+          <mat-option value="États-Unis" i18n>États-Unis</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="row">
+        <div class="col-md-4">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label i18n>Numéro civique</mat-label>
+            <input matInput formControlName="numCivique">
+             @if (adresse.get('numCivique')?.invalid && adresse.get('numCivique')?.touched) {
+              <mat-error i18n>Numéro requis</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-8">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label i18n>Rue</mat-label>
+            <input matInput formControlName="rue">
+            @if (adresse.get('rue')?.invalid && adresse.get('rue')?.touched) {
+              <mat-error i18n>Rue requise (min 10 caractères)</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      </div>
+
+       <mat-form-field appearance="fill" class="w-100">
+          <mat-label i18n>Ville</mat-label>
+          <input matInput formControlName="ville">
+          @if (adresse.get('ville')?.invalid && adresse.get('ville')?.touched) {
+            <mat-error i18n>Ville requise (min 5 caractères)</mat-error>
+          }
+        </mat-form-field>
+
+      @if (pays?.value === 'Canada') {
+        <div class="row">
+          <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label i18n>Province</mat-label>
+              <mat-select formControlName="province">
+                @for (p of provinces; track p) {
+                  <mat-option [value]="p">{{p}}</mat-option>
+                }
+              </mat-select>
+              @if (adresse.get('province')?.invalid && adresse.get('province')?.touched) {
+                <mat-error i18n>Province requise</mat-error>
+              }
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+             <mat-form-field appearance="fill" class="w-100">
+              <mat-label i18n>Code Postal</mat-label>
+              <input matInput formControlName="codePostal" placeholder="A1A 1A1">
+              @if (adresse.get('codePostal')?.invalid && adresse.get('codePostal')?.touched) {
+                <mat-error i18n>Format de code postal canadien requis</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </div>
+      }
+      @if (pays?.value === 'États-Unis') {
+        <div class="row">
+          <div class="col-md-6">
+            <mat-form-field appearance="fill" class="w-100">
+              <mat-label i18n>État</mat-label>
+              <mat-select formControlName="etat">
+                @for (e of etats; track e) {
+                  <mat-option [value]="e">{{e}}</mat-option>
+                }
+              </mat-select>
+               @if (adresse.get('etat')?.invalid && adresse.get('etat')?.touched) {
+                <mat-error i18n>État requis</mat-error>
+              }
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+             <mat-form-field appearance="fill" class="w-100">
+              <mat-label i18n>ZIP Code</mat-label>
+              <input matInput formControlName="zip" placeholder="12345">
+              @if (adresse.get('zip')?.invalid && adresse.get('zip')?.touched) {
+                <mat-error i18n>ZIP Code (5 chiffres) requis</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        </div>
+      }
+    </fieldset>
+
+    <mat-form-field appearance="fill" class="w-100 mt-3">
+      <mat-label i18n>Formations (sélection multiple)</mat-label>
+      <mat-select formControlName="formations" multiple>
+        @for (f of formationsList; track f.id) {
+          <mat-option [value]="f.id">{{f.nom}}</mat-option>
+        }
+      </mat-select>
+       @if (inscriptionForm.get('formations')?.invalid && inscriptionForm.get('formations')?.touched) {
+        <mat-error i18n>Au moins une formation doit être sélectionnée</mat-error>
+      }
+    </mat-form-field>
+
+  </mat-card-content>
+  <mat-card-actions class="p-3">
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!inscriptionForm.valid" class="w-100" i18n>
+      S'inscrire
+    </button>
+  </mat-card-actions>
+</mat-card>

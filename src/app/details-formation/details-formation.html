@@ -1,0 +1,48 @@
+<button class="btn btn-secondary mb-3" (click)="retourListe()">← Retour à la liste</button>
+
+@if (formation) {
+  <div class="detail-formation container text-center py-3">
+
+    <h2 class="mb-3">{{ formation.nom }}</h2>
+    <p class="lead mb-5">{{ formation.description }}</p>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-center">Cours inclus</h4>
+            <ul class="list-unstyled mt-3">
+              <li *ngFor="let cours of formation.cours">{{ cours }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-center">Étapes</h4>
+            <ul class="list-unstyled mt-3">
+              <li *ngFor="let etape of formation.etapes">{{ etape }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-center">Compétences développées</h4>
+            <ul class="list-unstyled mt-3">
+              <li *ngFor="let competence of formation.competences">{{ competence }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+} @else {
+  <p>Chargement des détails de la formation...</p>
+}

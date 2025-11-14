@@ -1,0 +1,30 @@
+.detail-formation h2 {
+  font-weight: 700;
+}
+
+.detail-formation p.lead {
+  font-size: 1.25rem;
+  color: #555;
+}
+
+.detail-formation .card-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.detail-formation ul li {
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+@media (max-width: 991px) {
+  /* sur tablettes et mobiles, empile les cartes */
+  .detail-formation .row > .col-md-4 {
+    margin-bottom: 1rem;
+  }
+}
+
+ul {
+    list-style-type: square;
+    padding-left: 1.5rem;
+}

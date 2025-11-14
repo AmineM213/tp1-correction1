@@ -1,0 +1,19 @@
+<div class="detail-formation">
+  <h2>{{ formation.nom }}</h2>
+  <p>{{ formation.description }}</p>
+
+  <h4>Cours inclus</h4>
+  <ul>
+    <li *ngFor="let cours of formation.cours">{{ cours }}</li>
+  </ul>
+
+  <h4>Étapes</h4>
+  <ul>
+    <li *ngFor="let etape of formation.etapes">{{ etape }}</li>
+  </ul>
+
+  <h4>Compétences développées</h4>
+  <ul>
+    <li *ngFor="let competence of formation.competences">{{ competence }}</li>
+  </ul>
+</div>
