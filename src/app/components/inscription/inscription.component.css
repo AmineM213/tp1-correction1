@@ -1,0 +1,3 @@
+.row { display:flex; gap:16px; flex-wrap:wrap; }
+mat-form-field { flex:1 1 45%; min-width:200px; }
+.actions { margin-top:16px; display:flex; justify-content:flex-end; }

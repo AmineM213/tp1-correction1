@@ -1,0 +1,15 @@
+<div class="blog-container">
+  <div class="cards">
+    <mat-card *ngFor="let a of articles" class="blog-card">
+      <img mat-card-image [src]="a.imageUrl" alt="{{a.title}}">
+      <mat-card-title>{{a.title}}</mat-card-title>
+      <mat-card-subtitle>{{a.date}}</mat-card-subtitle>
+      <mat-card-content>
+        <p>{{a.excerpt}}</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" [routerLink]="['/formations', a.formationId]">Voir la formation</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
